@@ -1,0 +1,26 @@
+:root {
+  --brand: #12456b;
+  --brand-2: #285f86;
+  --brand-hover: #0c3554;
+  --brand-soft: #e7eff5;
+  --brand-hover-soft: #eaf1f7;
+  --brand-border: #b7cddd;
+  --brand-focus: #7da6c2;
+  --brand-on-dark: #9ac4e2;
+  --shell-sidebar: #f4f6f8;
+  --shell-text: #263746;
+  --shell-muted: #687987;
+  --shell-accent: var(--brand);
+  --shell-selection: #e4eef5;
+  --shell-line: #dee5eb;
+  --shell-avatar: #dce9f2;
+}
+#home { --home-accent: var(--brand); }
+.ib-button.primary:hover, #home .btn-primary:hover, .db-button.primary:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+.ib-button.primary:active, #home .btn-primary:active, .db-button.primary:active {
+  background: #092e4b;
+  border-color: #092e4b;
+}

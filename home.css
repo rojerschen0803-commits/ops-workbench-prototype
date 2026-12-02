@@ -1,0 +1,82 @@
+/* 首页 · 运营总览（单栏紧凑布局：指标 → 快捷入口 → 趋势） */
+#home {
+  --home-accent: var(--brand);
+  --home-gap: 14px;
+  --home-radius: 10px;
+  --home-line: #e3e9ef;
+}
+#home.active { display: flex; flex-direction: column; min-height: calc(100vh - 104px); }
+#home h1 { font-size: 24px; letter-spacing: 0; line-height: 1.3; }
+#home .page-head { margin-bottom: 18px; align-items: flex-end; }
+#home .subtitle { margin-top: 2px; font-size: 13px; }
+#home .btns { gap: 10px; }
+#home .btn-primary, #home .btn-ghost { height: 34px; padding: 0 14px; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+#home .btn-primary { background: var(--home-accent); border: 1px solid var(--home-accent); }
+#home .btn-primary svg, #home .btn-ghost svg { width: 15px; height: 15px; stroke-width: 2; }
+#home .card, #home .action { border-radius: var(--home-radius); border-color: var(--home-line); box-shadow: 0 1px 2px #12456b10; }
+
+/* 指标卡 */
+#home .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--home-gap); margin-bottom: var(--home-gap); }
+#home .metric { display: flex; align-items: center; gap: 12px; min-height: 0; padding: 14px 16px; }
+#home .metric-icon, #home .action-icon { position: static; display: grid; place-items: center; flex: 0 0 auto; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#home .metric-icon { width: 56px; height: 56px; }
+#home .action-icon { width: 52px; height: 52px; }
+#home .metric-icon::before, #home .metric-icon::after, #home .action-icon::before, #home .action-icon::after { display: none; content: none; }
+#home img[data-home-art] { display: block; width: 100%; height: 100%; object-fit: contain; }
+#home .metric-body { display: flex; flex-direction: column; min-width: 0; }
+#home .metric-label { font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+#home .metric-value { font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: 0; color: var(--text); }
+#home .trend { margin-top: 2px; font-size: 11px; font-weight: 600; color: #1b5a88; }
+#home .trend.muted { color: var(--subtle); }
+
+/* 快捷入口 */
+#home .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--home-gap); padding: 0; margin-bottom: var(--home-gap); background: transparent; border: 0; box-shadow: none; }
+#home .action { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; height: auto; min-height: 80px; padding: 12px 16px; }
+#home .action-copy { min-width: 0; }
+#home .action h2 { margin: 0 0 3px; font-size: 15px; line-height: 1.3; font-weight: 700; }
+#home .action p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+#home .action-arrow { width: 16px; height: 16px; color: #b0bcc7; transition: transform .18s ease, color .18s ease; }
+#home .action:hover { border-color: var(--brand-border); transform: none; box-shadow: 0 2px 8px #12456b14; }
+#home .action:hover .action-arrow { color: var(--home-accent); transform: translateX(3px); }
+#home .action:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 2px; }
+
+/* 趋势图：撑满剩余高度 */
+#home .chart-card { padding: 16px 20px 18px; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+#home .chart-head { gap: 12px; align-items: flex-start; flex: 0 0 auto; }
+#home .chart-title { font-size: 16px; font-weight: 700; }
+#home .chart-note { margin-top: 3px; font-size: 12px; color: var(--muted); }
+#home .chart-box { margin-top: 12px; height: auto; min-height: 180px; flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; border: 1px solid #e9eef4; border-radius: 8px; background: #fbfcfe; padding: 16px 18px 10px; }
+#home .chart-plot { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background-image: linear-gradient(#e4ebf3 1px, transparent 1px); background-size: 100% 25%; background-position: 0 0; }
+#home .chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#home .chart-axis { flex: 0 0 auto; display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: var(--subtle); letter-spacing: .01em; }
+#home .legend { justify-content: flex-start; gap: 18px; margin-top: 12px; flex: 0 0 auto; }
+#home .pill { height: auto; padding: 0; border: 0; background: transparent; font-size: 12px; font-weight: 600; color: var(--muted); gap: 7px; }
+#home .dot { width: 7px; height: 7px; }
+
+@media (min-width: 1181px) and (max-width: 1500px) {
+  #home .metric { padding-inline: 14px; gap: 10px; }
+  #home .metric-icon { width: 50px; height: 50px; }
+  #home .metric-value { font-size: 23px; }
+  #home .action { padding-inline: 14px; gap: 10px; }
+  #home .action-icon { width: 46px; height: 46px; }
+}
+@media (max-width: 1180px) {
+  #home .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #home .actions { grid-template-columns: 1fr; }
+  #home .chart-box { min-height: 200px; }
+}
+@media (max-width: 800px) {
+  #home .page-head { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  #home .btns { gap: 8px; flex-wrap: wrap; }
+  #home .metric { padding: 12px 14px; }
+  #home .metric-icon { width: 44px; height: 44px; }
+  #home .metric-value { font-size: 21px; }
+  #home .action { min-height: 72px; padding: 10px 14px; }
+  #home .action h2 { font-size: 14px; }
+  #home .chart-card { padding: 14px 14px 16px; min-height: 0; }
+  #home .chart-box { min-height: 180px; padding: 12px 12px 8px; }
+  #home .legend { gap: 12px; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  #home .metrics { grid-template-columns: 1fr; }
+}

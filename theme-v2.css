@@ -1,0 +1,535 @@
+/* ============================================================
+   运营工作台 · 视觉体系 v2
+   参考：浅灰蓝底 + 白色圆角浮层 + 胶囊控件 + 轻分隔线
+   主色取自参考图：深海军蓝 #12456b（沿用 --brand）
+   本文件必须最后加载，只覆盖观感，不改动任何字段与布局逻辑
+   ============================================================ */
+
+:root {
+  --v2-bg: #eef3f8;
+  --v2-bg-2: #e9eef6;
+  --v2-surface: #ffffff;
+  --v2-surface-2: #f7f9fc;
+  --v2-line: #e6ecf3;
+  --v2-line-soft: #eff3f8;
+  --v2-ink: #16222f;
+  --v2-muted: #74839a;
+  --v2-navy: #12456b;
+  --v2-navy-700: #0d3450;
+  --v2-navy-50: #eaf1f7;
+  --v2-shadow-sm: 0 1px 2px rgba(18, 69, 107, .06);
+  --v2-shadow-md: 0 8px 24px -14px rgba(18, 69, 107, .35);
+  --v2-shadow-lg: 0 26px 60px -24px rgba(18, 69, 107, .38);
+  --v2-radius-lg: 18px;
+  --v2-radius: 14px;
+  --v2-radius-sm: 10px;
+
+  /* 覆盖旧主题变量，让仍在用变量的模块自动跟随 */
+  --brand: #12456b;
+  --brand-2: #1b5a88;
+  --brand-soft: #eaf1f7;
+  --brand-border: #cfdde9;
+  --brand-focus: #7da6c2;
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --line: #e6ecf3;
+  --text: #16222f;
+  --muted: #74839a;
+  --subtle: #9aa8ba;
+  --shell-sidebar: #ffffff;
+  --shell-text: #26384a;
+  --shell-muted: #7a8899;
+  --shell-accent: #12456b;
+  --shell-selection: #eaf1f7;
+  --shell-line: #e9eef5;
+  --shell-avatar: #dceaf5;
+}
+
+html, body { background: var(--v2-bg); }
+body { color: var(--v2-ink); -webkit-font-smoothing: antialiased; }
+
+/* ---------- 骨架：顶栏 / 浮起侧栏 / 白色主画布 ---------- */
+.app { grid-template-rows: 52px minmax(0, 1fr); background: transparent; }
+.app > .topbar {
+  height: 52px !important;
+  background: rgba(255, 255, 255, 0) !important;
+  border-bottom: 0 !important;
+  color: var(--v2-ink);
+  padding: 0 14px 0 4px;
+}
+.shell-toolbar { padding: 0 16px; font-size: 12.5px; gap: 10px; }
+.shell-workspace { color: var(--v2-muted); }
+.shell-divider { border-left-color: #dbe4ee; height: 13px; }
+#shell-current { color: var(--v2-ink); font-weight: 600; }
+.shell-icon-button { width: 32px; height: 32px; border-radius: 10px; color: var(--v2-muted); }
+.shell-icon-button:hover { background: #fff; color: var(--v2-navy); box-shadow: var(--v2-shadow-sm); }
+.topbar .window-actions { opacity: 1; }
+.shell-window { border-radius: 8px; color: #9aa8ba; }
+.shell-window:hover { background: #fff; }
+
+.app > .body {
+  grid-template-columns: 212px minmax(0, 1fr);
+  height: calc(100dvh - 52px);
+  padding: 0 12px 12px 12px;
+  gap: 10px;
+  background: transparent;
+}
+.app > .body > .shell-sidebar {
+  background: var(--v2-surface) !important;
+  border: 1px solid var(--v2-line) !important;
+  border-right: 1px solid var(--v2-line) !important;
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow-md);
+  padding: 16px 10px 10px;
+  gap: 8px;
+}
+.shell-side-label { padding: 0 10px 4px; font-size: 10px; color: #93a1b3; letter-spacing: .06em; text-transform: uppercase; }
+.shell-sidebar .nav-item {
+  height: 40px;
+  border-radius: 11px;
+  color: #5a6c80;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.shell-sidebar .nav-item:hover, .shell-sidebar .nav-item.shell-hover { background: var(--v2-surface-2); color: var(--v2-ink); }
+.shell-sidebar .nav-item.active {
+  background: var(--v2-navy) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px -10px rgba(18, 69, 107, .8);
+}
+.shell-sidebar .nav-item.active .nav-icon { color: #fff; }
+.shell-sidebar .nav-icon { width: 17px; height: 17px; }
+.shell-sidebar nav > .shell-subnav { padding-left: 14px; }
+.shell-sidebar nav > .shell-subnav > button { border-radius: 9px; font-size: 12px; color: #6d7e91; }
+.shell-sidebar nav > .shell-subnav > button:hover { background: var(--v2-surface-2); color: var(--v2-navy); }
+.shell-sidebar nav > .shell-subnav > button.active { background: var(--v2-navy-50); color: var(--v2-navy); font-weight: 600; }
+.shell-side-footer { border-top: 1px solid var(--v2-line); padding-top: 8px; }
+.shell-sidebar .my-trigger.profile { border-radius: 12px; height: 58px; }
+.shell-sidebar .my-trigger:hover, .shell-sidebar .my-trigger[aria-expanded=true] { background: var(--v2-surface-2); border-color: var(--v2-line); }
+.shell-sidebar .avatar { background: var(--v2-navy-50); color: var(--v2-navy); font-weight: 700; }
+.shell-sidebar .version { color: #9aa8ba; }
+
+.app > .body > main {
+  padding: 0 !important;
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow-md);
+  overflow: auto;
+}
+.shell-collapsed .app > .body { grid-template-columns: 80px minmax(0, 1fr); }
+.shell-collapsed .app > .body > .shell-sidebar { padding-inline: 10px; }
+
+/* ---------- 标题与页头 ---------- */
+main h1 { font-size: 21px !important; line-height: 1.35 !important; font-weight: 650 !important; letter-spacing: -.01em !important; color: var(--v2-ink) !important; }
+main h2 { font-weight: 640; letter-spacing: -.005em; }
+main h3 { font-weight: 600; }
+main header[class$="head"] { background: transparent !important; border-bottom: 1px solid var(--v2-line-soft) !important; }
+main header[class$="head"] small { color: var(--v2-muted) !important; font-size: 11.5px !important; }
+main .ib-breadcrumb, main [class$="-breadcrumb"] { color: #93a1b3 !important; font-size: 11px !important; letter-spacing: .01em; }
+
+/* ---------- 卡片 / 面板 ---------- */
+main .card, main [class$="-card"] {
+  border-radius: var(--v2-radius) !important;
+  border: 1px solid var(--v2-line) !important;
+  box-shadow: var(--v2-shadow-sm) !important;
+  background: var(--v2-surface) !important;
+}
+main [class$="-wrap"], main [class$="-panel"], main [class$="-box"] { border-color: var(--v2-line) !important; }
+
+/* ---------- 按钮 ---------- */
+.ib-button, main .btn-primary, main .btn-ghost, dialog .ib-button {
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: var(--v2-radius-sm) !important;
+  border: 1px solid #e2e9f2 !important;
+  background: #fff !important;
+  color: #27394b !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--v2-shadow-sm);
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.ib-button:hover, main .btn-ghost:hover, dialog .ib-button:hover { background: #f8fafd !important; border-color: #cfdce9 !important; }
+.ib-button.primary, main .btn-primary {
+  background: var(--v2-navy) !important;
+  border-color: var(--v2-navy) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px rgba(18, 69, 107, .9);
+}
+.ib-button.primary:hover, main .btn-primary:hover { background: var(--v2-navy-700) !important; border-color: var(--v2-navy-700) !important; }
+.ib-button.icon-only, .ib-button[class*="icon-only"] { padding: 0 !important; width: 34px; justify-content: center; }
+.ib-button:disabled, .ib-button[disabled] { opacity: .45; box-shadow: none; }
+main .btn-ghost { color: var(--v2-navy) !important; }
+
+/* 分段控件（本地记录 / 演示数据） */
+main [class$="-source"], dialog [class$="-source"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: 11px !important;
+  background: var(--v2-surface-2) !important;
+}
+main [class$="-source"] > button, dialog [class$="-source"] > button {
+  height: 28px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--v2-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+main [class$="-source"] > button[aria-pressed="true"], dialog [class$="-source"] > button[aria-pressed="true"] {
+  background: #fff !important;
+  color: var(--v2-navy) !important;
+  box-shadow: 0 1px 3px rgba(18, 69, 107, .16) !important;
+}
+
+/* 页内子导航（待签收 / 装箱 / 舱位 等） */
+main [class$="-subnav"] { background: transparent !important; border-bottom: 1px solid var(--v2-line-soft) !important; gap: 4px; }
+main [class$="-subnav"] button { border-radius: 9px 9px 0 0 !important; color: var(--v2-muted) !important; font-size: 12.5px !important; }
+main [class$="-subnav"] button.active { color: var(--v2-navy) !important; box-shadow: inset 0 -2px 0 var(--v2-navy) !important; background: transparent !important; }
+
+/* ---------- 表单控件 ---------- */
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+dialog input:not([type="checkbox"]):not([type="radio"]),
+dialog select {
+  height: 34px !important;
+  border-radius: var(--v2-radius-sm) !important;
+  border: 1px solid #e3eaf3 !important;
+  background: #fff !important;
+  color: var(--v2-ink) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+}
+main textarea, dialog textarea {
+  border-radius: var(--v2-radius-sm) !important;
+  border: 1px solid #e3eaf3 !important;
+  background: #fff !important;
+  font-size: 12.5px !important;
+}
+main input:focus, main select:focus, main textarea:focus,
+dialog input:focus, dialog select:focus, dialog textarea:focus {
+  border-color: var(--v2-navy) !important;
+  box-shadow: 0 0 0 3px rgba(18, 69, 107, .10) !important;
+  background: #fff !important;
+  outline: 0 !important;
+}
+main input::placeholder, dialog input::placeholder { color: #a9b5c4; }
+main [class$="-field"] > span, main [class$="-field"] > label { color: var(--v2-muted) !important; font-size: 11.5px !important; font-weight: 500 !important; }
+
+/* ---------- 表格 ---------- */
+main table { border-collapse: separate; border-spacing: 0; }
+main table th {
+  background: var(--v2-surface-2) !important;
+  color: #7c8ba0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em;
+  height: 40px !important;
+  border-bottom: 1px solid #e9eef5 !important;
+  border-top: 0 !important;
+}
+main table td {
+  border-bottom: 1px solid var(--v2-line-soft) !important;
+  font-size: 12.5px !important;
+  color: #24333f;
+}
+main table tbody tr:last-child td { border-bottom: 0 !important; }
+main table tbody tr:hover td { background: #fafcfe !important; }
+main table td[class*="number"], main table td.pk-number { font-variant-numeric: tabular-nums; }
+
+/* ---------- 弹窗 ---------- */
+dialog, dialog.ib-dialog {
+  border-radius: var(--v2-radius-lg) !important;
+  border: 1px solid var(--v2-line) !important;
+  box-shadow: var(--v2-shadow-lg) !important;
+  overflow: hidden;
+}
+dialog::backdrop { background: rgba(16, 36, 56, .32); backdrop-filter: blur(2px); }
+dialog [class$="head"] { border-bottom: 1px solid var(--v2-line-soft) !important; background: #fff !important; }
+dialog [class$="foot"] { border-top: 1px solid var(--v2-line-soft) !important; background: #fbfcfe !important; }
+dialog h2 { font-size: 16px !important; font-weight: 650 !important; }
+
+/* ---------- 空状态 / 提示 ---------- */
+main [class$="-empty"] { color: #93a1b3 !important; font-size: 12.5px !important; }
+main [class$="-empty"] img { opacity: .8; filter: saturate(.6); }
+
+/* ---------- 首页 ---------- */
+#home { padding: 20px 22px 18px; }
+#home.active { min-height: calc(100vh - 52px); }
+#home .metric, #home .action { border-radius: var(--v2-radius) !important; }
+#home .metric-value { font-size: 26px !important; font-weight: 700 !important; color: var(--v2-ink) !important; }
+#home .metric-label { color: var(--v2-muted) !important; }
+#home .chart-card { border-radius: var(--v2-radius) !important; }
+#home .chart-box { border-radius: 12px !important; border-color: var(--v2-line) !important; background: #fbfcfe !important; }
+#home .action { background: #fff !important; }
+#home .action:hover { border-color: var(--brand-border) !important; box-shadow: 0 10px 22px -16px rgba(18, 69, 107, .5) !important; }
+
+/* ---------- 滚动条 ---------- */
+* { scrollbar-width: thin; scrollbar-color: #c9d6e4 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccd9e6; border: 3px solid transparent; background-clip: content-box; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #b3c5d8; background-clip: content-box; }
+
+/* ---------- 小屏 ---------- */
+@media (max-width: 800px) {
+  .app > .body { grid-template-columns: 80px minmax(0, 1fr); padding: 0 8px 8px 8px; }
+  .shell-mobile-open .app > .body > .shell-sidebar { top: 52px; height: calc(100dvh - 52px); border-radius: 0 var(--v2-radius-lg) var(--v2-radius-lg) 0; }
+  #home { padding: 16px 14px; }
+}
+
+/* ---------- 弹窗内的纯图标按钮（关闭等） ---------- */
+dialog [class$="head"] button:has(> svg:only-child),
+dialog [class$="head"] .ib-button.icon-only {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--v2-muted) !important;
+}
+dialog [class$="head"] button:has(> svg:only-child):hover,
+dialog [class$="head"] .ib-button.icon-only:hover {
+  background: var(--v2-surface-2) !important;
+  color: var(--v2-navy) !important;
+}
+
+/* ---------- 内层面板圆角 ---------- */
+main [class$="-panel"], main [class$="-detail"], main [class$="-meta"], main [class$="-box"] {
+  border-radius: 12px !important;
+}
+
+/* ---------- 数据看板（独立布局） ---------- */
+.board-mode {
+  --db-cyan: #12456b;
+  --db-green: #1b5a88;
+  --db-amber: #2f6b96;
+  --db-plum: #6d90ad;
+  --db-line: #e6ecf3;
+  --db-soft: #f7f9fc;
+}
+.board-mode body, .board-mode .app { background: var(--v2-bg); }
+.db-metrics, .db-grid {
+  border: 1px solid var(--v2-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--v2-shadow-sm);
+  background: #fff !important;
+}
+.db-queue { --queue-accent: #12456b; }
+.db-queue[data-queue=packing] { --queue-accent: #2f6b96; }
+.db-queue[data-queue=shipping] { --queue-accent: #6d90ad; }
+.db-table th { background: var(--v2-surface-2) !important; color: #7c8ba0 !important; }
+.db-table td { border-bottom: 1px solid var(--v2-line-soft) !important; }
+.db-table tr:hover td { background: #fafcfe !important; }
+
+/* ---------- 通用区块容器（表单分区等） ---------- */
+main [class$="-band"], main [class$="-section"], main [class$="-block"], main [class$="-group"],
+main [class$="-pane"], main [class$="-box"], main [class$="-card"] {
+  border-radius: 14px !important;
+  border-color: var(--v2-line) !important;
+}
+main input[type="checkbox"], main input[type="radio"], dialog input[type="checkbox"], dialog input[type="radio"] {
+  accent-color: var(--v2-navy);
+}
+
+/* ============================================================
+   图标体系：统一细线（1.65px）+ 圆角底板
+   ============================================================ */
+svg.lucide { stroke-width: 1.65 !important; }
+
+.v2-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: var(--v2-navy-50);
+  color: var(--v2-navy);
+}
+.v2-glyph svg { width: 22px; height: 22px; stroke-width: 1.7 !important; }
+.v2-glyph-brand { background: #eef3f8; color: var(--v2-navy); }
+
+.v2-empty-glyph {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--v2-navy-50);
+  color: #93aec4;
+}
+.v2-empty-glyph svg { width: 26px; height: 26px; stroke-width: 1.6 !important; }
+
+/* 首页图标底板尺寸 */
+#home .metric-icon.v2-glyph { width: 54px; height: 54px; border-radius: 16px; background: var(--v2-navy-50); }
+#home .metric-icon.v2-glyph svg { width: 25px; height: 25px; }
+#home .action-icon.v2-glyph { width: 46px; height: 46px; border-radius: 14px; background: var(--v2-navy-50); }
+#home .action-icon.v2-glyph svg { width: 21px; height: 21px; }
+
+/* 侧栏图标 */
+.shell-sidebar .nav-icon { width: 18px; height: 18px; }
+.shell-sidebar .nav-item.active .nav-icon { stroke-width: 1.8 !important; }
+
+/* 看板数值色改深蓝谱系 */
+#board { --db-cyan:#12456b; --db-green:#1b5a88; --db-amber:#2f6b96; --db-plum:#6d90ad; }
+
+/* 看板卡片裁切，保证圆角与外圈描边一致 */
+.db-metrics, .db-grid { overflow: clip; }
+.db-metric .v2-glyph { margin-left: 12px; }
+
+/* ---------- 侧栏底部：展开/收起 + 头像图标 ---------- */
+.shell-toolbar { padding-left: 20px; }
+.shell-side-footer { display: flex; flex-direction: column; gap: 4px; }
+
+#shell-nav-toggle.shell-collapse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  color: #5a6c80;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+}
+#shell-nav-toggle.shell-collapse:hover { background: var(--v2-surface-2); color: var(--v2-navy); }
+#shell-nav-toggle.shell-collapse:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: -2px; }
+#shell-nav-toggle.shell-collapse svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.shell-collapse-label { white-space: nowrap; }
+
+.shell-collapsed .shell-collapse-label { display: none; }
+.shell-collapsed #shell-nav-toggle.shell-collapse { justify-content: center; padding: 0; }
+
+.shell-sidebar .avatar svg { width: 18px; height: 18px; stroke-width: 1.7 !important; }
+.shell-sidebar .my-trigger.profile { padding: 8px 10px; }
+
+@media (max-width: 800px) {
+  .shell-collapse-label { display: none; }
+  #shell-nav-toggle.shell-collapse { justify-content: center; padding: 0; }
+  .shell-mobile-open .shell-collapse-label { display: inline; }
+  .shell-mobile-open #shell-nav-toggle.shell-collapse { justify-content: flex-start; padding: 0 12px; }
+}
+
+/* 快速入库：插画改为蓝色版，取消半透明 */
+.ib-demo-parcel { opacity: 1 !important; }
+.ib-scale-art { opacity: .96; }
+
+/* ============================================================
+   页面底色与列表层次
+   画布统一浅灰蓝，列表/表格回归白色卡片
+   ============================================================ */
+.app > .body > main {
+  background: #ecf1f8 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+main .page { background: transparent !important; }
+
+/* 筛选区不再整片白，输入控件直接浮在画布上 */
+main [class$="-filters"],
+main .pt-scan,
+main .pt-scan-band {
+  background: transparent !important;
+  border-color: var(--v2-line) !important;
+}
+
+/* 列表容器：白色卡片 + 圆角 */
+main [class$="-table-wrap"] {
+  background: #fff !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(18, 69, 107, .04);
+}
+main [class$="-table-wrap"] > table { border-radius: 12px; overflow: hidden; }
+
+/* 白色工作面板统一圆角 */
+main .pt-workspace,
+main .pt-preview,
+main .ds-work,
+main .lc-detail,
+main .lc-sidebar {
+  border-radius: 12px !important;
+  border-color: var(--v2-line) !important;
+}
+
+/* 数据看板保持自己的卡片体系，不套用列表描边 */
+.board-mode main [class$="-table-wrap"] { border: 0 !important; border-radius: 0 !important; }
+
+/* ---------- 侧栏底部：头像图 + 仅名字 ---------- */
+.shell-sidebar .avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--v2-surface-2);
+  border: 1px solid var(--v2-line);
+}
+.shell-sidebar .my-trigger.profile {
+  height: 50px;
+  padding: 6px 8px;
+  gap: 10px;
+  border-radius: 12px;
+}
+.shell-sidebar .profile-copy { gap: 0; }
+.shell-sidebar .profile-copy strong { font-size: 13px; font-weight: 600; }
+
+/* 我的菜单头像 */
+#my-menu .my-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: 0 0 34px; display: block; }
+
+/* 展开/收起按钮：位于顶栏最左，纯图标 */
+#shell-nav-toggle.shell-collapse {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-right: 2px;
+  justify-content: center;
+  border-radius: 10px;
+}
+#shell-nav-toggle.shell-collapse svg { width: 18px; height: 18px; }
+
+
+
+/* 侧栏去掉「工作空间」标签后，导航与卡片顶部留白 */
+.app > .body > .shell-sidebar { padding-top: 14px; }
+
+/* 侧栏底部「我的」区域：去掉上方分隔线 */
+.shell-side-footer { border-top: 0 !important; padding-top: 6px; }
+
+/* ---------- 统一删除页面副标题 ---------- */
+main .subtitle,
+main .ib-sub,
+main small[id$="-source-label"] {
+  display: none !important;
+}
+main .db-brand small { display: none !important; }
+main #qo-draft-state { display: none !important; }
+
+/* 快速入库：去掉设备状态与锁定提示文字，重量读数居中 */
+#ib-scale-status, #ib-device-summary { display: none !important; }
+#ib-weight { text-align: center; }
+
+/* 输入框外壳（带图标/单位的包裹层）同步白底 */
+main [class$="-control"], main [class$="-input-wrap"], main .ib-reading {
+  background: #fff !important;
+}
+
+/* 快速入库：页头不再吸顶，随页面一起滚动 */
+.ib-head { position: static !important; }

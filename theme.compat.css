@@ -1,0 +1,177 @@
+/* Generated legacy primary-color bridge. Theme tokens live in theme.css. */
+
+/* index-inline-1 */
+.metric:nth-child(2) .metric-icon::before { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); }
+.metric:nth-child(2) .metric-icon::after { box-shadow: var(--brand) 0px 0px 0px 2px inset; }
+.metric:nth-child(3) .metric-icon::before { box-shadow: var(--brand) 0px 0px 0px 2px inset; }
+.metric:nth-child(3) .metric-icon::after { box-shadow: rgb(255, 255, 255) 24px 0px 0px, var(--brand) 0px 0px 0px 3px, var(--brand) 24px 0px 0px 3px; }
+.metric:nth-child(4) .metric-icon { background-image: linear-gradient(145deg, var(--brand-hover-soft), rgb(255, 247, 237)); }
+.metric:nth-child(4) .metric-icon::before { box-shadow: var(--brand) 0px 0px 0px 2px inset; }
+.metric:nth-child(4) .metric-icon::after { box-shadow: var(--brand) 0px 0px 0px 3px inset; }
+.action:hover { border-top-color: var(--brand-border); border-right-color: var(--brand-border); border-bottom-color: var(--brand-border); border-left-color: var(--brand-border); }
+.action-icon { background-image: linear-gradient(145deg, rgb(236, 254, 255), var(--brand-soft)); }
+.action-icon::after { box-shadow: var(--brand) 0px 0px 0px 2px inset, rgb(253, 224, 71) -26px 34px 0px -7px; }
+.action:nth-child(2) .action-icon::before { box-shadow: var(--brand) 0px 0px 0px 3px inset; }
+.action:nth-child(2) .action-icon::after { border-left-color: var(--brand); border-bottom-color: var(--brand); }
+.action:nth-child(3) .action-icon::before { box-shadow: var(--brand) 0px 0px 0px 3px inset; }
+.action:nth-child(3) .action-icon::after { box-shadow: var(--brand) 0px 0px 0px 3px inset, rgb(52, 211, 153) -30px -22px 0px -7px; }
+
+/* inbound.css */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline-color: var(--brand-focus); }
+.ib-button:hover { border-top-color: var(--brand-border); border-right-color: var(--brand-border); border-bottom-color: var(--brand-border); border-left-color: var(--brand-border); }
+.ib-button.primary { background-color: var(--brand); border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.ib-button.primary:hover { background-color: var(--brand-hover); }
+.ib-section-title svg { color: var(--brand-2); }
+.ib-check input { accent-color: var(--brand); }
+
+/* shipment.css */
+.sp-step[aria-current="step"] { color: var(--brand); }
+.sp-step[aria-current="step"] b { background-color: var(--brand); border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.sp-section-head h2 svg { color: var(--brand-2); }
+.sp-total strong { color: var(--brand); }
+.sp-footer-total strong { color: var(--brand); }
+.sp-picker-table input[type="checkbox"] { accent-color: var(--brand); }
+.sp-review-amount { color: var(--brand); }
+
+/* board.css */
+#board, .db-dialog { --db-action: var(--brand); }
+#board[data-theme="dark"], .db-dialog[data-theme="dark"] { --db-action: var(--brand-on-dark); }
+.db-button.primary { background-color: var(--brand); border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.db-auto input { accent-color: var(--brand); }
+
+/* parcel-edit.css */
+.pe-entry.active { background-color: var(--brand-soft); color: var(--brand); }
+.pl-source button[aria-pressed="true"] { color: var(--brand); }
+.pl-table .pl-code { color: var(--brand); }
+
+/* pending.css */
+.pw-source button[aria-pressed="true"] { color: var(--brand); }
+.pw-check input, .pw-table input[type="checkbox"] { accent-color: var(--brand); }
+.pw-selection { color: var(--brand); }
+.pw-copy:hover { color: var(--brand); }
+.home-pending-entry:focus-visible { outline-color: var(--brand-focus); }
+
+/* inventory.css */
+.iw-selection { color: var(--brand); }
+.iw-table .iw-selected td { background-color: var(--brand-hover-soft); }
+.iw-table input[type="checkbox"] { accent-color: var(--brand); }
+
+/* unclaimed.css */
+.uc-selection { color: var(--brand); }
+.uc-table .uc-selected td { background-color: var(--brand-hover-soft); }
+.uc-table input[type="checkbox"] { accent-color: var(--brand); }
+
+/* quick-order.css */
+.qo-field input:focus, .qo-field select:focus, .qo-field textarea:focus, .qo-input:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.qo-measure-label input { accent-color: var(--brand); }
+.qo-policy input { accent-color: var(--brand); }
+.qo-print-options input { accent-color: var(--brand); }
+
+/* home.css */
+#home { --home-accent: var(--brand); }
+#home .card, #home .action { box-shadow: #12456b10 0px 2px 7px; }
+#home .metric-label { color: #617487; }
+#home .action:hover { border-top-color: var(--brand-border); border-right-color: var(--brand-border); border-bottom-color: var(--brand-border); border-left-color: var(--brand-border); box-shadow: #12456b14 0px 3px 10px; }
+#home .action:focus-visible { outline-color: var(--brand-focus); }
+
+/* packing.css */
+.pk-count { color: var(--brand); }
+.pk-field input:focus, .pk-field select:focus, .pk-field textarea:focus, .pk-input:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.pk-check input { accent-color: var(--brand); }
+.pk-table .selected td { background-color: var(--brand-hover-soft); }
+.pk-table input[type="checkbox"] { accent-color: var(--brand); }
+.pk-selection { color: var(--brand); }
+
+/* cartoning.css */
+.ct-field input:focus, .ct-field select:focus, .ct-field textarea:focus, .ct-input:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.ct-list tr.selected td { background-color: var(--brand-hover-soft); }
+.ct-check input { accent-color: var(--brand); }
+
+/* packed.css */
+.po-table .selected td { background-color: var(--brand-hover-soft); }
+.po-table input[type="checkbox"] { accent-color: var(--brand); }
+.po-work-box input[type="radio"] { accent-color: var(--brand); }
+
+/* tracking.css */
+.tr-field select:focus, .tr-field textarea:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.tr-table tr.tr-selected td { background-color: var(--brand-hover-soft); }
+.tr-record-link { color: var(--brand); }
+
+/* dispatch.css */
+.ds-table tr.selected td { background-color: var(--brand-hover-soft); }
+.ds-table input { accent-color: var(--brand); }
+.ds-batch-link { color: var(--brand); }
+.ds-column-grid input { accent-color: var(--brand); }
+
+/* manifests.css */
+.mf-table tr.selected td { background-color: var(--brand-hover-soft); }
+.mf-table input { accent-color: var(--brand); }
+.mf-properties input { accent-color: var(--brand); }
+
+/* packing-requests.css */
+.pr-table input { accent-color: var(--brand); }
+.pr-link { color: var(--brand); }
+
+/* printing.css */
+.pt-scan > svg { color: var(--brand); }
+.pt-scan input:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+.pt-type input { accent-color: var(--brand); }
+.pt-type:has(:checked) { color: var(--brand); }
+.pt-link { color: var(--brand); }
+
+/* distribution.css */
+.dc-field select:focus { border-top-color: var(--brand); border-right-color: var(--brand); border-bottom-color: var(--brand); border-left-color: var(--brand); }
+
+/* pickup-parcels.css */
+.pp-tabs button[aria-selected="true"] { border-bottom-color: var(--brand); color: var(--brand); }
+.pp-table tr.selected td { background-color: var(--brand-hover-soft); }
+.pp-table input { accent-color: var(--brand); }
+
+/* pickup-locations.css */
+.pkl-table input { accent-color: var(--brand); }
+
+/* general-settings.css */
+.sg-reminder input:focus-visible { outline-color: var(--brand-focus); }
+
+/* camera-settings.css */
+.cs-switch-row input:focus-visible { outline-color: var(--brand-focus); }
+.cs-barcode-modes label:has(:focus-visible) { outline-color: var(--brand-focus); }
+
+/* language-settings.css */
+.lg-option input:focus-visible { outline-color: var(--brand-focus); }
+
+/* upload-settings.css */
+.up-section input:focus-visible { outline-color: var(--brand-focus); }
+
+/* tcp-print-settings.css */
+.tp-section input:focus-visible { outline-color: var(--brand-focus); }
+
+/* sorting-settings.css */
+.sx-section input:focus-visible { outline-color: var(--brand-focus); }
+
+/* my-account.css */
+.my-monogram { background-color: var(--brand-soft); color: var(--brand); }
+#my-menu [role="menuitem"]:hover, #my-menu [role="menuitem"]:focus-visible { color: var(--brand); outline-color: var(--brand-focus); }
+
+/* app-print.css */
+.ap-toggle input:checked { background-color: var(--brand); }
+
+/* photo-records.css */
+.ph-filter input { accent-color: var(--brand); }
+
+/* parcel-upload.css */
+.pu-tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+.pu-tab:focus-visible { outline-color: var(--brand); }
+.pu-auto input { accent-color: var(--brand); }
+.pu-table-wrap:focus-visible { outline-color: var(--brand); }
+
+/* shell.css */
+.shell-sidebar .nav-item:focus-visible, .shell-sidebar button:focus-visible, .shell-toolbar button:focus-visible { outline-color: var(--brand-focus); }
+.shell-sidebar .nav-item:hover, .shell-sidebar .nav-item.shell-hover { background-color: var(--brand-hover-soft); }
+.shell-sidebar nav > .shell-subnav > button:hover { background-color: var(--brand-hover-soft); }
+.shell-sidebar nav > .shell-subnav[popover]:popover-open { box-shadow: #12456b1f 0px 8px 28px; }
+#my-menu { box-shadow: #12456b1a 0px 10px 36px; }
+#my-menu [role="menuitem"]:hover, #my-menu [role="menuitem"]:focus-visible { outline-color: var(--brand-focus); }
+@media (max-width: 800px) {
+.shell-mobile-open .app > .body > .shell-sidebar { box-shadow: #12456b1f 12px 0px 32px; }
+}

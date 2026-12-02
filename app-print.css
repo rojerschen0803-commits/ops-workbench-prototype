@@ -1,0 +1,46 @@
+.ap-main { width: min(920px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 1px solid #d9e0ea; border-radius: 8px; color: #344054; background: #fff; box-shadow: 0 24px 72px #10182838; font: 13px "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; letter-spacing: 0; overflow: hidden; }
+.ap-main[open] { display: flex; flex-direction: column; }
+.ap-main::backdrop, .ap-discard::backdrop { background: #10182855; }
+.ap-main [hidden], .ap-discard [hidden] { display: none !important; }
+.ap-head { flex-shrink: 0; height: 64px; padding: 16px 24px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e1e5ec; }
+.ap-head>svg { width: 20px; height: 20px; color: #667085; }
+.ap-head h2 { flex: 1; margin: 0; font-size: 17px; line-height: 26px; }
+.ap-main .ap-close { width: 32px; height: 32px; padding: 0; }
+.ap-config { flex-shrink: 0; padding: 22px 24px 18px; display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 24px; border-bottom: 1px solid #e1e5ec; }
+.ap-toggle { display: flex; align-items: center; gap: 14px; height: 35px; }
+.ap-config label { font-size: 12px; font-weight: 500; }
+.ap-toggle input { appearance: none; position: relative; margin: 0; width: 40px; height: 24px; flex: 0 0 40px; border: 0; border-radius: 12px; background: #b8c1cf; cursor: pointer; }
+.ap-toggle input::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; box-shadow: 0 1px 3px #0002; }
+.ap-toggle input:checked { background: #2537a8; }
+.ap-toggle input:checked::after { transform: translateX(16px); }
+.ap-toggle input:disabled { opacity: .45; cursor: not-allowed; }
+.ap-enabled-state { color: #667085; font-size: 11px; line-height: 18px; margin-top: 8px; }
+.ap-name { display: grid; grid-template-columns: 96px minmax(0,1fr); align-items: center; gap: 10px 16px; }
+.ap-name input { width: 100%; min-width: 0; max-width: 350px; height: 35px; border: 1px solid #d9e0ea; border-radius: 4px; padding: 6px 10px; color: #344054; background: #fff; font-size: 13px; letter-spacing: 0; }
+.ap-name input[aria-invalid=true] { border-color: #b42318; }
+.ap-name input:disabled { color: #84909f; background: #f7f9fc; }
+.ap-name small { grid-column: 2; color: #667085; font-size: 11px; line-height: 18px; }
+.ap-messages { padding: 0 24px; flex-shrink: 0; }
+#ap-error, #ap-feedback { margin-top: 10px; font-size: 11px; line-height: 19px; overflow-wrap: anywhere; }
+#ap-error:empty, #ap-feedback:empty { display: none; }
+#ap-error { color: #b42318; }
+#ap-feedback { color: #1b5a88; }
+.ap-table-wrap { margin: 18px 24px; flex: 1; min-height: 120px; overflow: auto; border: 1px solid #e1e5ec; border-radius: 4px; }
+.ap-table { width: 100%; height: 100%; border-spacing: 0; table-layout: fixed; font-size: 12px; }
+.ap-table th { padding: 14px 16px; height: 46px; text-align: left; font-weight: 500; color: #667085; border-bottom: 1px solid #e1e5ec; background: #f7f9fc; }
+.ap-table th:first-child { width: 30%; }
+.ap-table th:nth-child(2) { width: 21%; }
+.ap-table th:nth-child(3) { width: 20%; }
+.ap-table td { text-align: center; padding: 24px 12px; }
+.ap-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #84909f; }
+.ap-empty svg { width: 32px; height: 32px; }
+.ap-empty strong { font-size: 13px; font-weight: 400; color: #667085; }
+.ap-empty span { font-size: 11px; }
+.ap-foot { padding: 12px 24px; min-height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; border-top: 1px solid #e1e5ec; background: #fff; }
+#ap-status { flex: 1; color: #667085; font-size: 11px; line-height: 18px; }
+.ap-foot .ib-button { height: 30px; }
+.ap-discard { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); border: 1px solid #d9e0ea; border-radius: 8px; padding: 0; color: #344054; font-family: inherit; }
+.ap-discard h2 { margin: 0; font-size: 17px; padding: 20px; }
+.ap-discard p { margin: 0; padding: 0 20px 24px; font-size: 13px; line-height: 1.8; }
+.ap-discard footer { padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; border-top: 1px solid #e1e5ec; }
+@media (max-width: 600px) { .ap-main { width: calc(100vw - 16px); height: calc(100dvh - 16px); } .ap-head { padding-inline: 16px; } .ap-config { padding: 18px 16px; grid-template-columns: minmax(0,1fr); gap: 18px; } .ap-name { grid-template-columns: minmax(0,1fr); gap: 8px; } .ap-name small { grid-column: 1; } .ap-messages { padding-inline: 16px; } .ap-table-wrap { margin: 16px; } .ap-table th { padding: 12px 6px; font-size: 11px; } .ap-foot { padding-inline: 16px; } }

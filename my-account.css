@@ -1,0 +1,33 @@
+.topbar .my-trigger { width: 34px; height: 34px; border-radius: 6px; padding: 0; display: grid; place-items: center; color: #fff; background: transparent; }
+.my-trigger svg { width: 20px; height: 20px; }
+.topbar .my-trigger:hover, .topbar .my-trigger[aria-expanded=true] { background: #ffffff24; }
+#my-menu { position: fixed; inset: auto; margin: 0; padding: 8px; width: 256px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 64px); overflow-y: auto; border: 1px solid #d9e0ea; border-radius: 8px; background: #fff; color: #101828; box-shadow: 0 12px 32px #10182826; font-size: 13px; letter-spacing: 0; }
+.my-identity { display: flex; align-items: center; gap: 10px; padding: 10px 12px 14px; }
+.my-monogram { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 36px; border-radius: 50%; background: #e7eaff; color: #2537a8; font-size: 12px; font-weight: 600; }
+.my-identity strong { display: block; font-size: 13px; }
+.my-identity small { display: block; margin-top: 3px; color: #667085; font-size: 11px; }
+.my-rule { height: 1px; margin: 4px 8px; background: #e1e5ec; }
+#my-menu [role=menuitem] { width: 100%; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 4px; color: #344054; background: transparent; text-align: left; font-size: 13px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+#my-menu [role=menuitem] svg { width: 16px; height: 16px; flex: 0 0 16px; color: #667085; }
+#my-menu [role=menuitem]:hover, #my-menu [role=menuitem]:focus-visible { background: #f1f4fa; color: #2537a8; outline: 2px solid #a5b4fc; outline-offset: -2px; }
+#my-menu [data-my=logout], #my-menu [data-my=logout] svg { color: #b42318; }
+#my-menu [data-my=logout]:hover { background: #fff1f0; }
+.my-dialog { width: 480px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #d9e0ea; border-radius: 8px; color: #101828; background: #fff; box-shadow: 0 20px 70px #10182833; letter-spacing: 0; }
+.my-dialog::backdrop { background: #10182855; }
+.my-dialog [hidden] { display: none !important; }
+.my-dialog header, .my-dialog footer { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+.my-dialog header { border-bottom: 1px solid #e1e5ec; }
+.my-dialog h2 { margin: 0; flex: 1; font-size: 17px; line-height: 26px; }
+.my-dialog footer { justify-content: flex-end; border-top: 1px solid #e1e5ec; }
+.my-dialog .my-close { width: 30px; padding: 0; }
+.my-dialog-body { padding: 24px 20px; max-height: calc(100dvh - 190px); overflow-y: auto; }
+.my-state { display: flex; align-items: center; gap: 7px; color: #667085; font-size: 12px; }
+.my-state svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.my-message { font-size: 13px; line-height: 1.8; margin: 14px 0 0; overflow-wrap: anywhere; }
+.my-about { margin: 20px 0 0; font-size: 13px; }
+.my-about div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid #edf0f5; }
+.my-about dt { color: #667085; }
+.my-about dd { margin: 0; overflow-wrap: anywhere; }
+.my-dialog .my-danger { background: #b42318; color: #fff; border-color: #b42318; }
+.my-dialog .my-danger:hover { background: #912018; }
+@media (max-width: 480px) { .my-dialog header, .my-dialog footer, .my-dialog-body { padding-left: 16px; padding-right: 16px; } .my-about div { grid-template-columns: 100px 1fr; gap: 12px; } }
